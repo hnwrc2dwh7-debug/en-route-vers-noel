@@ -113,7 +113,7 @@
   $('share-button').addEventListener('click',async()=>{
     const url=location.origin+location.pathname;
     try {
-      if(navigator.share){await navigator.share({title:'La récré de Noël',text:'Un rébus et une énigme chaque jour, à résoudre ensemble !',url});return;}
+      if(navigator.share){await navigator.share({title:'En route vers Noël',text:'Un rébus et une énigme chaque jour, à résoudre ensemble !',url});return;}
       if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');
       await navigator.clipboard.writeText(url);toast('Lien copié ! Prêt à partager avec tes copains.');
     } catch(e){
