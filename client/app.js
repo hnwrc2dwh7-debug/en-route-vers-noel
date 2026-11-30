@@ -63,7 +63,7 @@
     $('progress-fill').style.width = `${visited/24*100}%`;
     document.querySelector('.progress-track').setAttribute('aria-valuenow',visited);
     $('today-button').disabled = !unlocked || opening;
-    $('today-button').querySelector('span').textContent = opening ? 'Ouverture du cadeau…' : !availability ? 'Connexion au calendrier…' : !unlocked ? 'Rendez-vous le 1er décembre !' : availability.today ? 'Ouvrir la case du jour' : 'Reprendre ma dernière case';
+    $('today-button').querySelector('.button-label').textContent = opening ? 'Ouverture du cadeau…' : !availability ? 'Connexion au calendrier…' : !unlocked ? 'Rendez-vous le 1er décembre !' : availability.today ? 'Ouvrir la case du jour' : 'Reprendre ma dernière case';
     $('next-day').textContent = currentDay === 24 ? 'Joyeux Noël !' : currentDay >= unlocked ? 'À demain !' : 'Jour suivant';
     $('availability-message').textContent = !availability ? 'La connexion est nécessaire pour vérifier les cadeaux disponibles.' : !unlocked ? 'Les surprises commencent le 1er décembre, à minuit (heure de Paris). Encore un peu de patience !' : unlocked < 24 ? `${unlocked} cadeau${unlocked > 1 ? 'x' : ''} disponible${unlocked > 1 ? 's' : ''}. La prochaine case s’ouvrira le ${unlocked + 1} décembre, à minuit (heure de Paris).` : 'Tous les cadeaux sont disponibles. Tu peux les redécouvrir quand tu veux !';
   }
